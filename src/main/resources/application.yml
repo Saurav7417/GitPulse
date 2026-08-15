@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8000}
+
+spring:
+  application:
+    name: gitpulse-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017}
+      database: ${DB_NAME:github_analytics}
+  jackson:
+    default-property-inclusion: non_null
+
+github:
+  # Personal access token of the account being tracked. Needs at least
+  # `read:user` + `public_repo` (or `repo` for private repos and traffic stats).
+  token: ${GITHUB_TOKEN:}
+  # The account this whole dashboard is about.
+  username: ${GITHUB_USERNAME:Saurav7417}
+  sync-interval-minutes: ${SYNC_INTERVAL_MINUTES:60}
+
+cors:
+  # Comma separated list, e.g. https://gitpulse.vercel.app,http://localhost:3000
+  allowed-origins: ${CORS_ORIGINS:*}
+
+logging:
+  level:
+    com.gitpulse: INFO

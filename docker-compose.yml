@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
+      GITHUB_USERNAME: ${GITHUB_USERNAME:-Saurav7417}
+      MONGODB_URI: mongodb://mongo:27017
+      DB_NAME: github_analytics
+      SYNC_INTERVAL_MINUTES: ${SYNC_INTERVAL_MINUTES:-60}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
